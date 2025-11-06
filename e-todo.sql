@@ -12,10 +12,11 @@ CREATE TABLE user (
 
 CREATE TABLE todo (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     title VARCHAR(50) NOT NULL,
     description VARCHAR(150) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     due_time DATETIME NOT NULL,
-    status ENUM('not started', 'in progress', 'done') DEFAULT 'not started',
+    status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
 );
