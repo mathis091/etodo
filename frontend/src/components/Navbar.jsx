@@ -11,54 +11,27 @@ function Navbar() {
             </span>
           </Link>
 
-          <div className="flex-1 flex justify-center">
-            <Link
-              to="/"
-              className="text-[#515151] hover:text-[#777777] font-medium transition"
-            >
+          <div className="flex-1 flex justify-center gap-16">
+            <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Découvrir
             </Link>
-          </div>
-
-          <div className="flex-1 flex justify-center">
-            <Link
-              to="/"
-              className="text-[#515151] hover:text-[#777777] font-medium transition"
-            >
+            <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Créer
             </Link>
-          </div>
-
-          <div className="flex-1 flex justify-center">
-            <Link
-              to="/"
-              className="text-[#515151] hover:text-[#777777] font-medium transition"
-            >
+            <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
               À propos
             </Link>
-          </div>
-
-          <div className="flex-1 flex justify-center">
-            <Link
-              to="/"
-              className="text-[#515151] hover:text-[#777777] font-medium transition"
-            >
+            <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Contact
             </Link>
           </div>
 
           <div className="flex items-center gap-6 flex-1 justify-end">
-            <Link
-              to="/login"
-              className="text-[#515151] hover:text-[#777777] font-medium transition"
-            >
+            <Link to="/login" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Connexion
             </Link>
 
-            <Link
-              to="/register"
-              className="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg font-medium transition"
-            >
+            <Link to="/register" className="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg font-medium transition">
               Inscription
             </Link>
           </div>
