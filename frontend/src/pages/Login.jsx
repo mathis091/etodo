@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
+
 function Login() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
         <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
           Connexion
@@ -39,9 +41,9 @@ function Login() {
 
         <p className="text-center text-gray-600 mt-4">
           Pas encore de compte ?{' '}
-          <a href="/register" className="text-blue-600 hover:underline">
+          <Link to="/register" className="text-blue-600 hover:underline">
             S'inscrire
-          </a>
+          </Link>
         </p>
       </div>
     </div>
