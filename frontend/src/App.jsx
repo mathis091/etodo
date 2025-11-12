@@ -7,10 +7,11 @@ function Home() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-start justify-center pt-28">
 
-          <h1 className="flex justify-center text-4xl font-bold text-dark">
-            Bienvenue sur E-TODO
+          <h1 className="flex justify-center text-4xl font-ligth text-dark">
+            Bienvenue sur <span className="font-semibold ml-2">Super Task</span>
           </h1>
           
+          <h2 className="">Le site web N°1 pour la gestion de tableau</h2>
       </div>
     )
 }
