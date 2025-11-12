@@ -9,10 +9,12 @@ function Register() {
   const [name, setNom] = useState("");
   const [firstname, setPrenom] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
 const handleSubmit = async (e) => {
   e.preventDefault();
   setError("");
+  setSuccess("");
 
   // input manquant
   if (!email || !password || !name || !firstname) {
@@ -46,10 +48,14 @@ const handleSubmit = async (e) => {
       }),
     });
     const data = await response.json(); // convertit la réponse en objet js
+    console.log("Réponse du serveur:", data);
     if (response.ok) {
       console.log("Inscription réussie !", data);
+      setSuccess("Inscription réussie ! 🎉") 
+    } else if (data.msg === "Account already exists") {
+      setError("Ce compte existe déjà")
     } else {
-      setError(data.error || "Une erreur est survenue")
+      setError(data.msg || "Une erreur est survenue")
     }
 
   } catch (error) {
@@ -66,8 +72,13 @@ const handleSubmit = async (e) => {
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {success && (
+            <div className="bg-green-400 p-3 rounded mb-4 text-black flex justify-center">
+              {success}
+            </div>
+          )}
           {error && (
-            <div className="bg-red-500 p-3 rounded mb-4">
+            <div className="bg-red-500 p-3 rounded mb-4 flex justify-center text-black">
               {error}
             </div>
           )}
@@ -137,10 +148,6 @@ const handleSubmit = async (e) => {
             Se connecter
           </Link>
         </p>
-
-
-        <p>Email actuel : {email}</p>
-        <p>Password actuel : {password}</p>
       </div>
     </div>
   )
