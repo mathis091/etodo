@@ -1,0 +1,20 @@
+const express = require('express')
+const router = express.Router()
+const auth = require('../../middleware/auth')
+const db = require('../../config/db')
+
+router.get('/user/todos', auth, async (req, res) => {
+    try {
+        const [todos] = await db.query('SELECT * FROM todo WHERE user_id = ?', [req.user.id])
+
+        if (todos.length === 0) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        return res.status(200).json(todos)
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
+module.exports = router
