@@ -9,9 +9,11 @@ app.use(express.json())
 
 const authRoutes = require('./routes/auth/auth')
 const userRoutes = require('./routes/user/user')
+const todoRoutes = require('./routes/todos/todos')
 
 app.use('/', authRoutes)
 app.use('/', userRoutes)
+app.use('/', todoRoutes)
 
 app.listen(process.env.PORT, () =>{
     console.log(`server running on port ${process.env.PORT}`)
