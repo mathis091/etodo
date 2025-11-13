@@ -43,7 +43,7 @@ const handleSubmit = async (e) => {
       // save le token
       localStorage.setItem("token", data.token);
 
-      // Redirection vers la page d'accueil après 1 seconde
+      // redirection vers la page d'accueil après 0.5s
       setTimeout(() => {
         window.location.href = '/'
       }, 500)

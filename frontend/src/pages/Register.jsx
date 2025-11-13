@@ -47,6 +47,12 @@ const handleSubmit = async (e) => {
         firstname: firstname,
       }),
     });
+
+    // Redirection vers la page d'accueil après 1 seconde
+    setTimeout(() => {
+      window.location.href = '/login'
+    }, 800)
+    
     const data = await response.json(); // convertit la réponse en objet js
     console.log("Réponse du serveur:", data);
     if (response.ok) {
@@ -132,7 +138,7 @@ const handleSubmit = async (e) => {
                 onChange={(e) => setPass(e.target.value)}
               type="password"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="••••••••••"
+              placeholder="SuperMotdePasse34!"
             />
           </div>
 
