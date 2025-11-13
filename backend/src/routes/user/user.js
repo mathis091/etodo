@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router()
 const auth = require('../../middleware/auth')
 const db = require('../../config/db')
+const bcrypt = require('bcryptjs')
 
 router.get('/user', auth, async (req, res) => {
     try {
@@ -35,6 +36,33 @@ router.get('/users/:param', auth, async (req, res) => {
         }
 
         return res.status(200).json(user)
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
+router.put('/users/:id', auth, async (req, res) => {
+    const userId = req.params.id
+    const {email, password, firstname, name} = req.body
+
+    if (!email || !password || !firstname || !name)
+        return res.status(400).json({msg: 'Bad parameter'})
+
+    try {
+        const [users] = await db.query('SELECT * FROM user WHERE id = ?', [userId])
+        const user = users[0]
+
+        if (!user) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10)
+
+        const [result] = await db.query('UPDATE user SET email = ?, password = ?, firstname = ?, name = ?', [email, hashedPassword, firstname, name])
+
+        const [updatedUser] = await db.query('SELECT * FROM user WHERE id = ?', [userId])
+        return res.status(200).json(updatedUser[0])
+
     } catch {
         res.status(500).json({msg: 'Internal server error'})
     }
