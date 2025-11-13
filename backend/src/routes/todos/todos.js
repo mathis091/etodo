@@ -46,4 +46,22 @@ router.get('/todos/:id', auth, async (req, res) => {
     }
 })
 
+router.post('/todos', auth, async (req, res) => {
+    const {title, description, due_time, user_id, status} = req.body
+
+    if (!title || !description || !due_time || !user_id || !status) {
+        return res.status(400).json({msg: 'Bad parameter'})
+    }
+
+    try {
+        const [results] = await db.query('INSERT INTO todo (title, description, due_time, user_id, status) VALUES (?, ?, ?, ?, ?)', [title, description, due_time, user_id, status])
+        const insertId = results.insertId
+
+        const [todos] = await db.query('SELECT * FROM todo WHERE id = ?', [insertId])
+        return res.status(201).json(todos[0])
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
 module.exports = router
