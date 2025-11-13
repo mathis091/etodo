@@ -43,6 +43,11 @@ const handleSubmit = async (e) => {
       // save le token
       localStorage.setItem("token", data.token);
 
+      // Redirection vers la page d'accueil après 1 seconde
+      setTimeout(() => {
+        window.location.href = '/'
+      }, 1000)
+
     } else if (data.msg === "Invalid credentials") {
       setError("Email ou mot de passe incorrect");
     } else {
