@@ -31,4 +31,19 @@ router.get('/todos', auth, async (req, res) => {
     }
 })
 
+router.get('/todos/:id', auth, async (req, res) => {
+    const todoId = req.params.id
+    try {
+        const [todos] = await db.query('SELECT * FROM todo WHERE id = ?', [todoId])
+
+        if (todos.length === 0) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        return res.status(200).json(todos[0])
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
 module.exports = router
