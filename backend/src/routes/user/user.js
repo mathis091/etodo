@@ -68,4 +68,22 @@ router.put('/users/:id', auth, async (req, res) => {
     }
 })
 
+router.delete('/users/:id', auth, async (req, res) => {
+    const userId = req.params.id
+
+    try {
+        const [users] = await db.query('SELECT * FROM user WHERE id = ?', [userId])
+        const user = users[0]
+
+        if (!user) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        const [result] = await db.query('DELETE FROM user WHERE id = ?', [userId])
+        return res.status(200).json({msg: `Successfully deleted record number: ${userId}`})
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
 module.exports = router
