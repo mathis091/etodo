@@ -73,7 +73,17 @@ router.put('/todos/:id', auth, async (req, res) => {
     }
 
     try {
+        const [todos] = await db.query('SELECT * FROM todo WHERE id = ?', [todoId])
+        const todo = todos[0]
 
+        if (!todo) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        await db.query('UPDATE todo SET user_id = ?, title = ?, description = ?, due_time = ?, status = ? WHERE id = ?', [user_id, title, description, due_time, status, todoId])
+
+        const [updatedTodos] = await db.query('SELECT * FROM todo WHERE id = ?', [todoId])
+        return res.status(200).json(updatedTodos[0])
     } catch {
         res.status(500).json({msg: 'Internal server error'})
     }
