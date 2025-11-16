@@ -79,4 +79,22 @@ router.put('/todos/:id', auth, async (req, res) => {
     }
 })
 
+router.delete('/todos/:id', auth, async (req, res) => {
+    const todoId = req.params.id
+
+    try {
+        const [todos] = await db.query('SELECT * FROM todo WHERE id = ?', [todoId])
+        const todo = todos[0]
+
+        if (!todo) {
+            return res.status(404).json({msg: 'Not found'})
+        }
+
+        await db.query('DELETE FROM todo WHERE id = ?', [todoId])
+        return res.status(200).json({msg: `Successfully deleted record number : ${todoId}`})
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
 module.exports = router
