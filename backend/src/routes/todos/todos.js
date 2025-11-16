@@ -64,4 +64,19 @@ router.post('/todos', auth, async (req, res) => {
     }
 })
 
+router.put('/todos/:id', auth, async (req, res) => {
+    const todoId = req.params.id
+    const {title, description, due_time, user_id, status} = req.body
+
+    if (!title || !description || !due_time || !user_id || !status) {
+        return res.status(400).json({msg: 'Bad parameter'})
+    }
+
+    try {
+
+    } catch {
+        res.status(500).json({msg: 'Internal server error'})
+    }
+})
+
 module.exports = router
