@@ -4,7 +4,7 @@ import { Linkedin, Instagram, Youtube, Twitter } from "lucide-react"
 
 function Footer() {
     return (
-      <footer className="fixed bottom-0 left-0 right-0 bg-white text-[#515151] border-t border-gray-200 z-50">
+      <footer className="bg-white text-[#515151] border-t border-gray-200 mt-auto">
         <div className="max-w-7xl mx-auto px-4 py-4">
             <div className="flex flex-col md:flex-row justify-between items-center gap-3">
                 {/* Section gauche : Liens légaux */}

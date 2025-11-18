@@ -20,6 +20,7 @@ function Home() {
 function App() {
     return (
       <BrowserRouter>
+      <div className="flex flex-col min-h-screen">
         <Navbar/>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -27,6 +28,7 @@ function App() {
           <Route path="/register" element={<Register />} />
         </Routes>
         <Footer/>
+      </div>
       </BrowserRouter>
     )
 }

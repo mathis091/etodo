@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import React, { useState } from 'react';
+import React, { useState } from 'react'
+import api from '../services/api'
 
 
 
@@ -35,43 +36,36 @@ const handleSubmit = async (e) => {
   }
 
   try {
-    const response = await fetch("http://localhost:3000/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: email,
-        password: password,
-        name: name,
-        firstname: firstname,
-      }),
-    });
+    const response = await api.post("/register", {
+      email,
+      password,
+      name,
+      firstname
+    })
+
+    console.log("Inscription réussie !", response.data);
+    setSuccess("Inscription réussie ! 🎉")
 
     // Redirection vers la page d'accueil après 1 seconde
     setTimeout(() => {
       window.location.href = '/login'
-    }, 800)
-    
-    const data = await response.json(); // convertit la réponse en objet js
-    console.log("Réponse du serveur:", data);
-    if (response.ok) {
-      console.log("Inscription réussie !", data);
-      setSuccess("Inscription réussie ! 🎉") 
-    } else if (data.msg === "Account already exists") {
-      setError("Ce compte existe déjà")
-    } else {
-      setError(data.msg || "Une erreur est survenue")
-    }
+    }, 1500)
 
   } catch (error) {
-    // gestion erreur
-    setError("Impossible de contacter le serveur");
+    if (error.response) {
+      if (error.response.data.msg == "Account already exists") {
+        setError("Cet email est déjà utilisé")
+      }
+    } else {
+      setError('Impossible de contacter le serveur')
+    }
+    
+    console.error('Erreure inscription: ', error)
   }
 };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div className="flex-1 bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
         <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
           Inscription

@@ -69,7 +69,7 @@ function Navbar() {
                   Connexion
                 </Link>
 
-                <Link to="/register" className="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg font-medium transition">
+                <Link to="/register" className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-lg font-medium transition">
                   Inscription
                 </Link>
               </>
