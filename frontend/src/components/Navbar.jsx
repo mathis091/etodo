@@ -85,7 +85,7 @@ function Navbar() {
                 {isMenuOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
                     <button
-                      onClick={() => navigate('/parametres')}
+                      onClick={() => navigate('/settings')}
                       className="w-full text-left px-4 py-2 text-[#515151] hover:bg-gray-100 transition flex items-center gap-2"
                     >
                       <Settings className="h-4 w-4"/>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import React, { useState } from 'react';
+import React, { useState } from 'react'
+import api from '../services/api'
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -25,18 +26,19 @@ const handleSubmit = async (e) => {
   }
 
   try {
-    const response = await fetch("http://localhost:3000/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: email,
-        password: password,
-      }),
-    });
-    const data = await response.json();
-    console.log("Réponse du serveur:", data)
+    const response = await api.post("/login", {
+      email,
+      password
+    })
+
+    console.log("Connection réussie !", response.data)
+    localStorage.setItem("token", response.data.token)
+    setSuccess("Connexion réussie ! 🎉")
+
+    setTimeout(() => {
+      window.location.href = '/'
+    }, 500)
+
     if (response.ok) {
       console.log("Connexion réussie !", data);
       setSuccess("Connexion réussie !")
@@ -54,8 +56,15 @@ const handleSubmit = async (e) => {
       setError(data.msg || "Une erreur est survenue")
     }
   } catch (error) {
-    // gestion erreur
-    setError("Impossible de contacter le serveur");
+    if (error.response) {
+      if (error.response.data.msg === "Invalid credentials") {
+        setError("Email ou mot de passe incorrect")
+      } else {
+        setError("Impossible de contacter le serveur")
+      }
+    }
+    
+    console.error("Erreur de connection", error)
   }
 };
 

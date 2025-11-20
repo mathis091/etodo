@@ -58,7 +58,7 @@ router.put('/users/:id', auth, async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        const [result] = await db.query('UPDATE user SET email = ?, password = ?, firstname = ?, name = ?', [email, hashedPassword, firstname, name])
+        const [result] = await db.query('UPDATE user SET email = ?, password = ?, firstname = ?, name = ? WHERE id = ?', [email, hashedPassword, firstname, name, userId])
 
         const [updatedUser] = await db.query('SELECT * FROM user WHERE id = ?', [userId])
         return res.status(200).json(updatedUser[0])
