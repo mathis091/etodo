@@ -4,6 +4,8 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Settings from './pages/Settings'
 import Footer from './components/Footer'
+import TodoCard from './components/TodoCard'
+import Dashboard from './pages/Dashboard'
 
 function Home() {
     return (
@@ -28,6 +30,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/todo" element={<Dashboard />} />
         </Routes>
         <Footer/>
       </div>

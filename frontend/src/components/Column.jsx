@@ -1,0 +1,50 @@
+import React from "react"
+import TodoCard from "./TodoCard"
+import { Ellipsis } from "lucide-react";
+
+function Column({ title, todos, status, color }) {
+    const filteredTodos = todos.filter(todo => todo.status === status)
+
+    const getBorderColor = (color) => {
+        switch(color) {
+            case 'blue':
+                return 'bg-blue-500'
+            case 'orange':
+                return 'bg-orange-500'
+            case 'green':
+                return 'bg-green-500'
+            default:
+                return 'bg-gray-500'
+        }
+    }
+
+    return (
+        <div className="bg-white rounded-lg p-4 border border-gray-300 flex flex-col min-w-[300px] max-w-[300px]">
+            <div className="flex items-center mb-4 justify-between">
+                <div className="flex items-center gap-3">
+                    <div className={`h-8 w-2 rounded-full ${getBorderColor(color)}`}></div>
+                    <h2 className="text-xl font-bold text-black flex">{title}</h2>
+                    <span className="bg-gray-200 text-gray-600 px-2 py-1 rounded-full text-sm font-medium">
+                        {filteredTodos.length}
+                    </span>
+                </div>
+                <Ellipsis className="text-gray-500 cursor-pointer"/>
+            </div>
+
+            <div className='flex flex-col gap-3 mb-4'>
+                {filteredTodos.map(todo => (
+                <TodoCard key={todo.id} todo={todo} />
+                ))}
+            </div>
+
+            <button 
+                className="border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
+                onClick={() => console.log('Add task to', title)}
+            >
+                + Add Task
+            </button>
+        </div>
+    )
+}
+
+export default Column
