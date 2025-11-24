@@ -2,7 +2,7 @@ import React from "react"
 import TodoCard from "./TodoCard"
 import { Ellipsis } from "lucide-react";
 
-function Column({ title, todos, status, color }) {
+function Column({ title, todos, status, color, onAddClick, onEditClick, onDeleteClick }) {
     const filteredTodos = todos.filter(todo => todo.status === status)
 
     const getBorderColor = (color) => {
@@ -33,13 +33,13 @@ function Column({ title, todos, status, color }) {
 
             <div className='flex flex-col gap-3 mb-4'>
                 {filteredTodos.map(todo => (
-                <TodoCard key={todo.id} todo={todo} />
+                <TodoCard key={todo.id} todo={todo} onEdit={() => onEditClick(todo)} onDelete={() => onDeleteClick(todo.id)} />
                 ))}
             </div>
 
             <button 
                 className="border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
-                onClick={() => console.log('Add task to', title)}
+                onClick={onAddClick}
             >
                 + Add Task
             </button>
