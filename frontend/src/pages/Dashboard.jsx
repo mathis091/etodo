@@ -52,12 +52,12 @@ function Dashboard() {
 
     return (        
         <div className="bg-gray-100 min-h-screen p-6">
-            <h1 className="text-3xl font-bold mb-4">Todo List</h1>
+            <h1 className="text-3xl font-bold mb-4 text-center md:text-left lg:text-left">Todo List</h1>
 
-            <div className='flex gap-6'>
+            <div className='flex flex-col lg:flex-row md:flex-row gap-6 overflow-x-auto scrollbar-hide pb-2'>
                 <Column title="To Do" todos={todos} status="todo" color="blue" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo}/>
-                <Column title="In Progress" todos={todos} status="in progress" color="yellow" />
-                <Column title="Done" todos={todos} status="done" color="green" />
+                <Column title="In Progress" todos={todos} status="in progress" color="yellow" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
+                <Column title="Done" todos={todos} status="done" color="green" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
             </div>
 
             <TodoModal

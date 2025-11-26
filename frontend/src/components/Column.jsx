@@ -19,7 +19,7 @@ function Column({ title, todos, status, color, onAddClick, onEditClick, onDelete
     }
 
     return (
-        <div className="bg-white rounded-lg p-4 border border-gray-300 flex flex-col min-w-[300px] max-w-[300px]">
+        <div className="bg-white rounded-lg p-4 border border-gray-300 flex flex-col min-w-full lg:min-w-[300px] md:min-w-[300px] max-w-[300px]">
             <div className="flex items-center mb-4 justify-between">
                 <div className="flex items-center gap-3">
                     <div className={`h-8 w-2 rounded-full ${getBorderColor(color)}`}></div>

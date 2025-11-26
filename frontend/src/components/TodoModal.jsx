@@ -11,14 +11,14 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
             setTitle(todo.title)
             setDescription(todo.description || '')
             const date = new Date(todo.due_time)
-            const formattedDate = date.toISOString().slice(0, 16)
+            const formattedDate = date.toISOString().slice(0, 10)
             setDueTime(formattedDate)
             setStatus(todo.status)
         } else {
             setTitle('')
             setDescription('')
             setDueTime('')
-            setStatus('not started')
+            setStatus('todo')
         }
     }, [todo, isOpen])
 
@@ -29,11 +29,18 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
             alert('Le titre est obligatoire')
             return
         }
+
+        if (!description.trim()) {
+            alert('La description est obligatoire')
+            return
+        }
+
+        const formattedDueTime = `${dueTime}T23:59:59`
         
         const todoData = {
             title: title.trim(),
             description: description.trim(),
-            due_time: dueTime,
+            due_time: formattedDueTime,
             status
         }
         
@@ -51,12 +58,12 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
 
     return (
         <div 
-            className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50"
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
             onClick={onClose}
         >
             {/* Container du modal */}
             <div 
-                className="bg-white rounded-lg shadow-xl p-6 w-full max-w-md"
+                className="bg-white rounded-lg shadow-xl p-4 md:p-6 w-full max-w-md max-h-[85vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
@@ -92,7 +99,7 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Description
+                            Description *
                         </label>
                         <textarea
                             value={description}
@@ -109,7 +116,7 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
                             Date d'échéance *
                         </label>
                         <input
-                            type="datetime-local"
+                            type="date"
                             value={dueTime}
                             onChange={(e) => setDueTime(e.target.value)}
                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
@@ -127,7 +134,7 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
                             onChange={(e) => setStatus(e.target.value)}
                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                         >
-                            <option value="not started">To Do</option>
+                            <option value="todo">To Do</option>
                             <option value="in progress">In Progress</option>
                             <option value="done">Done</option>
                         </select>
