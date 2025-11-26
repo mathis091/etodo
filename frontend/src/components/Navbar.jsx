@@ -51,7 +51,7 @@ function Navbar() {
             <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Découvrir
             </Link>
-            <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">
+            <Link to="/todo" className="text-[#515151] hover:text-[#777777] font-medium transition">
               Créer
             </Link>
             <Link to="/" className="text-[#515151] hover:text-[#777777] font-medium transition">

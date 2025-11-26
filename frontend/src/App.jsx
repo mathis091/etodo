@@ -5,6 +5,8 @@ import Register from './pages/Register'
 import Settings from './pages/Settings'
 import NotFound from './pages/NotFound'
 import Footer from './components/Footer'
+import TodoCard from './components/TodoCard'
+import Dashboard from './pages/Dashboard'
 
 function Home() {
     return (
@@ -30,6 +32,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/todo" element={<Dashboard />} />
         </Routes>
         <Footer/>
       </div>
