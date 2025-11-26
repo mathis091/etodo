@@ -2,6 +2,84 @@
 
 @import "tailwindcss";
 
+
+/* Animation de spawn */
 body {
+  
   font-family: 'Poppins', sans-serif;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* dark mode */
+.dark-item {
+  @apply bg-gray-100 text-blue-700;
+}
+
+body.dark .dark-item {
+  @apply bg-gray-900 text-gray-100;
+}
+
+/*juste le background */
+.dark-bg {
+  @apply bg-gray-100;
+}
+
+body.dark .dark-bg {
+  @apply bg-blue-900;
+}
+
+/*juste le texte */
+.dark-text {
+  @apply text-gray-900;
+}
+
+body.dark .dark-text {
+  @apply text-gray-100;
+}
+
+/* text deja blanc */
+.dark-inherit {
+  @apply text-white;
+}
+
+body.dark .dark-inherit {
+  @apply text-gray-900;
+}
+
+.dark-border {
+  @apply border-0;
+}
+
+body.dark .dark-border {
+  @apply border border-gray-700;
+}
+
+.dark-color {
+  @apply bg-blue-600;
+}
+
+body.dark .dark-color {
+  @apply bg-[#2b84ff]
+}
+
+.dark-color-text {
+  @apply text-blue-600;
+}
+
+body.dark .dark-color-text {
+  @apply text-[#2b84ff];
 }
