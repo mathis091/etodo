@@ -126,6 +126,14 @@ body.dark .dark-border2 {
   @apply border border-gray-700;
 }
 
+.dark-border3 {
+  @apply border border-gray-300 border-2;
+}
+
+body.dark .dark-border3 {
+  @apply border border-gray-700 border-2;
+}
+
 .dark-color {
   @apply bg-blue-600;
 }
@@ -140,6 +148,15 @@ body.dark .dark-color {
 
 body.dark .dark-color-text {
   @apply text-[#2b84ff];
+}
+
+/* hover dark mode */
+.dark-hover:hover {
+  @apply bg-gray-200;
+}
+
+body.dark .dark-hover:hover {
+  @apply bg-gray-800;
 }
 
 /* Animations menu burger */

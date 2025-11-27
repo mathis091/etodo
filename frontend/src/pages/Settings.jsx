@@ -148,7 +148,7 @@ function Settings() {
 
             <button
               onClick={() => setIsEditing(true)}
-              className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium mt-6"
+              className="w-full bg-blue-600 cursor-pointer text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium mt-6"
             >
               Modifier les informations
             </button>
@@ -207,7 +207,7 @@ function Settings() {
                 name="password"
                 value={formData.password}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border cursor-pointer dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="SuperMotdePasse34!"
               />
             </div>
@@ -215,14 +215,14 @@ function Settings() {
             <div className="flex gap-3 pt-4">
               <button
                 type="submit"
-                className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium"
+                className="flex-1 cursor-pointer bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium"
               >
                 Enregistrer
               </button>
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="flex-1 bg-gray-400 text-white py-2 rounded-lg hover:bg-gray-500 transition duration-200 font-medium"
+                className="flex-1 cursor-pointer bg-gray-400 text-white py-2 rounded-lg hover:bg-gray-500 transition duration-200 font-medium"
               >
                 Annuler
               </button>
