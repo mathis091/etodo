@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import React, { useState, useEffect, useRef } from 'react'
 import { User, Settings, LogOut } from 'lucide-react'
+import { isAuthenticated, logout } from '../utils/auth'
 
 function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -15,6 +16,12 @@ function Navbar() {
     document.body.classList.toggle("dark");
   }
 
+  useEffect(() => {
+    const checkAuth = () => {
+      setIsLoggedIn(isAuthenticated())
+    }
+    checkAuth()
+  }, [])
 
   useEffect(() => {
     const token = localStorage.getItem('token')
@@ -42,7 +49,7 @@ function Navbar() {
   }, [isMenuOpen, isMobileProfileOpen])
 
   const handleLogout = () => {
-    localStorage.removeItem('token')
+    logout()
     setIsLoggedIn(false)
     setIsMenuOpen(false)
     window.location.href = '/'
