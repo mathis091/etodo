@@ -12,6 +12,7 @@ import { useEffect } from "react"
 
 import TodoCard from './components/TodoCard'
 import Dashboard from './pages/Dashboard'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function Home() {
   useEffect(() => {
@@ -235,9 +236,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/settings" element={<Settings />} />
+          <Route path="/settings" element={<ProtectedRoute page={<Settings />} />} />
           <Route path="*" element={<NotFound />} />
-          <Route path="/todo" element={<Dashboard />} />
+          <Route path="/todo" element={<ProtectedRoute page={<Dashboard />} />} />
         </Routes>
         <Footer/>
       </div>
