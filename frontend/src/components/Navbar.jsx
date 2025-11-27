@@ -11,8 +11,10 @@ function Navbar() {
   const mobileMenuRef = useRef(null)
   const navigate = useNavigate()
   const [isDark, setIsDark] = useState(false)
+
   const toggleDarkMode = () => {
-    document.body.classList.toggle("dark");
+  document.body.classList.toggle("dark")
+  setIsDark(prev => !prev)
   }
 
 
@@ -20,6 +22,11 @@ function Navbar() {
     const token = localStorage.getItem('token')
     setIsLoggedIn(!!token)
   }, [])
+
+  useEffect(() => {
+    setIsDark(document.body.classList.contains("dark"))
+  }, [])
+
 
   // pour fermer le menu n'importe où
   useEffect(() => {
@@ -76,10 +83,16 @@ function Navbar() {
 
           <div className="flex items-center gap-5">
             <button
-              onClick={toggleDarkMode}
-              className="dark-color-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+            onClick={toggleDarkMode}
+            className="dark-color-text cursor-pointer"
+            >
+            {isDark ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5a50a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun-icon lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5fb4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+              )}
             </button>
+
             {!isLoggedIn ? (
               <>
                 <Link to="/login" className="text-[#515151] dark-text hover:text-[#777777] font-medium transition">
@@ -93,7 +106,7 @@ function Navbar() {
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="flex items-center gap-2 hover:text-gray-500 text-gray-700 font-medium transition"
+                  className="flex cursor-pointer items-center gap-2 hover:text-gray-500 text-gray-700 font-medium transition"
                 >
                   <User className="h-7 w-7 dark-text" />
                 </button>
@@ -102,14 +115,14 @@ function Navbar() {
                   <div className="absolute right-0 mt-2 w-48 bg-white dark-item rounded-lg shadow-lg py-2 z-50">
                     <button
                       onClick={() => navigate('/settings')}
-                      className="w-full text-left px-4 py-2 text-[#515151] dark-text hover:bg-gray-200 dark:hover:bg-gray-700 transition flex items-center gap-2"
+                      className="w-full cursor-pointer text-left px-4 py-2 text-[#515151] dark-text dark-hover transition flex items-center gap-2"
                     >
                       <Settings className="h-4 w-4" />
                       Paramètres
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 text-[#515151] dark-text hover:bg-gray-200 dark:hover:bg-gray-700 transition flex items-center gap-2"
+                      className="w-full cursor-pointer text-left px-4 py-2 text-[#515151] dark-text dark-hover transition flex items-center gap-2"
                     >
                       <LogOut className="h-4 w-4" />
                       Se déconnecter
@@ -130,9 +143,16 @@ function Navbar() {
           </span>
         </Link>
         <div className="flex items-center gap-2">
-          <button onClick={toggleDarkMode} className="dark-color-text p-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c71d8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
-          </button>
+          <button
+            onClick={toggleDarkMode}
+            className="dark-color-text"
+            >
+            {isDark ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5a50a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun-icon lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5fb4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-icon lucide-moon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+              )}
+            </button>
           <button
             onClick={() => setIsMobileMenuOpen(prev => !prev)}
             className="inline-flex items-center justify-center p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"

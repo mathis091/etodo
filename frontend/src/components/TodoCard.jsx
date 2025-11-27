@@ -41,7 +41,7 @@ function TodoCard({ todo, onEdit, onDelete }) {
         <div className="bg-[#F7F7F7] p-2 border dark-border2 dark-item2 rounded-lg shadow-sm hover:shadow-md transition-shadow relative group" onClick={onEdit}>
             
             <button
-                className="absolute top-2 right-2 opacity-0 text-gray-500 group-hover:opacity-100 transition-opacity" 
+                className="absolute top-2 cursor-pointer right-2 opacity-0 text-gray-500 group-hover:opacity-100 transition-opacity" 
                 onClick={(e) => {
                     e.stopPropagation() 
                     onDelete(todo.id)}}

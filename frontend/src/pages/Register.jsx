@@ -138,7 +138,7 @@ const handleSubmit = async (e) => {
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">            S'inscrire
+            className="w-full cursor-pointer bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">            S'inscrire
           </button>
         </form>
 

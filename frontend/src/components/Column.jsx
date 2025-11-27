@@ -38,7 +38,7 @@ function Column({ title, todos, status, color, onAddClick, onEditClick, onDelete
             </div>
 
             <button 
-                className="border-2 border-dashed dark-border2 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
+                className=" border-dashed dark-border3 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
                 onClick={onAddClick}
             >
                 + Add Task
