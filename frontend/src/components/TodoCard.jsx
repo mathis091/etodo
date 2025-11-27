@@ -38,7 +38,7 @@ function TodoCard({ todo, onEdit, onDelete }) {
     const progress = calculateProgress()
 
     return (
-        <div className="bg-[#F7F7F7] p-2 border border-[#BBBBBB] rounded-lg shadow-sm hover:shadow-md transition-shadow relative group" onClick={onEdit}>
+        <div className="bg-[#F7F7F7] p-2 border dark-border2 dark-item2 rounded-lg shadow-sm hover:shadow-md transition-shadow relative group" onClick={onEdit}>
             
             <button
                 className="absolute top-2 right-2 opacity-0 text-gray-500 group-hover:opacity-100 transition-opacity" 
@@ -49,11 +49,11 @@ function TodoCard({ todo, onEdit, onDelete }) {
                 <Trash2 size={16} className="hover:text-gray-400 transition-colors"/>
             </button>
 
-            <div className="text-gray-800 font-semibold text-lg mb-2">
+            <div className="dark-text font-semibold text-lg mb-2">
                 <h3>{todo.title}</h3>
             </div>
 
-            <p className="text-gray-600 text-sm mb-3">
+            <p className="dark-text2 text-sm mb-3">
                 {todo.description}
             </p>
 

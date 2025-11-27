@@ -41,7 +41,7 @@ function Settings() {
     }
   }
 
-  // quand l'uxser tape dans un input on met a jour formData
+  // quand l'user tape dans un input on met a jour formData
   const handleInputChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({
@@ -90,9 +90,9 @@ function Settings() {
   }
 
   return (
-    <div className="flex-1 bg-gray-100 flex items-center justify-center p-4 py-8">
-      <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+    <div className="flex-1 dark-item4 flex items-center justify-center p-4 py-8">
+      <div className="dark-item5 rounded-lg shadow-2xl p-8 w-full max-w-md">
+        <h1 className="text-3xl font-bold text-gray-800 dark-text mb-6 text-center">
           Paramètres du compte
         </h1>
 
@@ -111,37 +111,37 @@ function Settings() {
           // MODE LECTURE
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Email
               </label>
-              <div className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+              <div className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg">
                 {user.email}
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Prénom
               </label>
-              <div className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+              <div className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg">
                 {user.firstname}
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Nom
               </label>
-              <div className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+              <div className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg">
                 {user.name}
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Date de création
               </label>
-              <div className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600">
+              <div className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg">
                 {user.created_at ? new Date(user.created_at).toLocaleDateString('fr-FR') : 'Non disponible'}
               </div>
             </div>
@@ -157,7 +157,7 @@ function Settings() {
           // MODE ÉDITION
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Email
               </label>
               <input
@@ -165,13 +165,13 @@ function Settings() {
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="nom@exemple.com"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Prénom
               </label>
               <input
@@ -179,13 +179,13 @@ function Settings() {
                 name="firstname"
                 value={formData.firstname}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="Jean"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Nom
               </label>
               <input
@@ -193,13 +193,13 @@ function Settings() {
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="Dupont"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark-text2 mb-2">
                 Mot de passe
               </label>
               <input
@@ -207,7 +207,7 @@ function Settings() {
                 name="password"
                 value={formData.password}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 border dark-item3 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="SuperMotdePasse34!"
               />
             </div>

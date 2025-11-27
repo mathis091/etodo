@@ -63,12 +63,12 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
         >
             {/* Container du modal */}
             <div 
-                className="bg-white rounded-lg shadow-xl p-4 md:p-6 w-full max-w-md max-h-[85vh]"
+                className="dark-item4 rounded-lg shadow-xl p-4 md:p-6 w-full max-w-md max-h-[85vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-2xl font-bold text-gray-800">
+                    <h2 className="text-2xl font-bold text-gray-800 dark-text">
                         {todo ? 'Éditer le todo' : 'Nouveau todo'}
                     </h2>
                     <button 
@@ -83,14 +83,14 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Titre */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark-text2 mb-1">
                             Titre *
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             placeholder="Ex: Finir le projet"
                             required
                         />
@@ -98,13 +98,13 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
 
                     {/* Description */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark-text2 mb-1">
                             Description *
                         </label>
                         <textarea
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             rows="3"
                             placeholder="Description de la tâche..."
                         />
@@ -112,27 +112,27 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
 
                     {/* Date d'échéance */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark-text2 mb-1">
                             Date d'échéance *
                         </label>
                         <input
                             type="date"
                             value={dueTime}
                             onChange={(e) => setDueTime(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-2 border dark-text2 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500"
                             required
                         />
                     </div>
 
                     {/* Statut */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-gray-700 dark-text2 mb-1">
                             Statut
                         </label>
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-2 border dark-text2 dark-border2 rounded-lg focus:ring-2 focus:ring-blue-500"
                         >
                             <option value="todo">To Do</option>
                             <option value="in progress">In Progress</option>

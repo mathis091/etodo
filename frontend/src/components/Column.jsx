@@ -19,12 +19,12 @@ function Column({ title, todos, status, color, onAddClick, onEditClick, onDelete
     }
 
     return (
-        <div className="bg-white rounded-lg p-4 border border-gray-300 flex flex-col min-w-full lg:min-w-[300px] md:min-w-[300px] max-w-[300px]">
+        <div className="dark-item rounded-lg p-4 border dark-border2 flex flex-col min-w-full lg:min-w-[300px] md:min-w-[300px] max-w-[300px]">
             <div className="flex items-center mb-4 justify-between">
                 <div className="flex items-center gap-3">
                     <div className={`h-8 w-2 rounded-full ${getBorderColor(color)}`}></div>
-                    <h2 className="text-xl font-bold text-black flex">{title}</h2>
-                    <span className="bg-gray-200 text-gray-600 px-2 py-1 rounded-full text-sm font-medium">
+                    <h2 className="text-xl font-bold dark-text flex">{title}</h2>
+                    <span className="bg-gray-200 dark-item3 text-gray-600 px-2 py-1 rounded-full text-sm font-medium">
                         {filteredTodos.length}
                     </span>
                 </div>
@@ -38,7 +38,7 @@ function Column({ title, todos, status, color, onAddClick, onEditClick, onDelete
             </div>
 
             <button 
-                className="border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
+                className="border-2 border-dashed dark-border2 rounded-lg py-3 text-gray-500 text-center cursor-pointer"
                 onClick={onAddClick}
             >
                 + Add Task
