@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  #db
+  database:
+    image: mysql:8
+    container_name: etodo_database
+    restart: no
+    
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./e-todo.sql:/docker-entrypoint-initdb.d/init.sql
+    
+    ports:
+      - "3307:3306"
+
+  # backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    
+    container_name: etodo_backend
+    restart: no
+    
+    depends_on:
+      database:
+        condition: service_healthy
+    
+    environment:
+      MYSQL_HOST: ${DB_HOST}
+      MYSQL_PORT: ${DB_PORT}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      PORT: ${BACKEND_PORT}
+      SECRET: ${JWT_SECRET}
+    
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
+
+  # front
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    
+    container_name: etodo_frontend
+    restart: no
+    
+    depends_on:
+      - backend
+    
+    environment:
+      VITE_API_URL: ${VITE_API_URL}
+    
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    
+    volumes:
+      - ./frontend/src:/app/src
+      - /app/node_modules
+
+volumes:
+  db_data:
+    driver: local
