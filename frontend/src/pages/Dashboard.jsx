@@ -1,7 +1,6 @@
 import React, { useState, useEffect, use } from 'react'
 import { getTodos, createTodo, updateTodo, deleteTodo } from '../services/todoService'
 
-import TodoCard from '../components/TodoCard'
 import Column from '../components/Column'
 import TodoModal from '../components/TodoModal'
 
@@ -9,6 +8,7 @@ function Dashboard() {
     const [todos, setTodos] = useState([])
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [editingTodo, setEditingTodo] = useState(null)
+    const [selectedStatus, setSelectedStatus] = useState('todo')
 
     useEffect(() => {
         async function fetchTodos() {
@@ -18,8 +18,9 @@ function Dashboard() {
         fetchTodos()
     }, [])
 
-    const handleAddClick = () => {
+    const handleAddClick = (status) => {
         setEditingTodo(null)
+        setSelectedStatus(status)
         setIsModalOpen(true)
     }
 
@@ -55,9 +56,9 @@ function Dashboard() {
             <h1 className="text-3xl font-bold mb-4 text-center md:text-left lg:text-left">Todo List</h1>
 
             <div className='flex flex-col lg:flex-row md:flex-row gap-6 overflow-x-auto scrollbar-hide pb-2'>
-                <Column title="To Do" todos={todos} status="todo" color="blue" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo}/>
-                <Column title="In Progress" todos={todos} status="in progress" color="yellow" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
-                <Column title="Done" todos={todos} status="done" color="green" onAddClick={handleAddClick} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
+                <Column title="To Do" todos={todos} status="todo" color="blue" onAddClick={() => handleAddClick('todo')} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo}/>
+                <Column title="In Progress" todos={todos} status="in progress" color="yellow" onAddClick={() => handleAddClick('in progress')} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
+                <Column title="Done" todos={todos} status="done" color="green" onAddClick={() => handleAddClick('done')} onEditClick={handleEditClick} onDeleteClick={handleDeleteTodo} />
             </div>
 
             <TodoModal
@@ -65,6 +66,7 @@ function Dashboard() {
                 onClose={() => setIsModalOpen(false)}
                 onSave={handleSaveTodo}
                 todo={editingTodo}
+                initialStatus={selectedStatus}
             />
         </div>
     );
