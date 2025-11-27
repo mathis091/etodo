@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
 
-function TodoModal({ isOpen, onClose, onSave, todo }) {
+function TodoModal({ isOpen, onClose, onSave, todo, initialStatus = 'todo' }) {
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
     const [dueTime, setDueTime] = useState('')
-    const [status, setStatus] = useState('not started')
+    const [status, setStatus] = useState('todo')
 
     useEffect(() => {
         if (todo) {
@@ -18,9 +18,9 @@ function TodoModal({ isOpen, onClose, onSave, todo }) {
             setTitle('')
             setDescription('')
             setDueTime('')
-            setStatus('todo')
+            setStatus(initialStatus)
         }
-    }, [todo, isOpen])
+    }, [todo, isOpen, initialStatus])
 
     const handleSubmit = (e) => {
         e.preventDefault()

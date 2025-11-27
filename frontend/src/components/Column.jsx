@@ -9,8 +9,8 @@ function Column({ title, todos, status, color, onAddClick, onEditClick, onDelete
         switch(color) {
             case 'blue':
                 return 'bg-blue-500'
-            case 'orange':
-                return 'bg-orange-500'
+            case 'yellow':
+                return 'bg-yellow-500'
             case 'green':
                 return 'bg-green-500'
             default:
