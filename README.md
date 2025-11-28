@@ -168,7 +168,7 @@ npm i
 Remplacer le contenu du fichier `.env` est coller la configuration si dessous pour un déploiement en local sans Docker :
 
 ```env
-PORT=3000
+BACKEND_PORT=3000
 SECRET=portofolio2018
 
 MYSQL_DATABASE=etodo
@@ -183,8 +183,7 @@ MYSQL_PASSWORD=portofolio
 
 #### Terminal 1 - Backend :
 ```bash
-cd backend
-npm start
+node backend/src/index.js
 ```
 
 Vous devriez voir :

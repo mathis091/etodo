@@ -15,6 +15,6 @@ app.use('/', authRoutes)
 app.use('/', userRoutes)
 app.use('/', todoRoutes)
 
-app.listen(process.env.PORT, () =>{
-    console.log(`server running on port ${process.env.PORT}`)
+app.listen(process.env.BACKEND_PORT, () =>{
+    console.log(`server running on port ${process.env.BACKEND_PORT}`)
 })
