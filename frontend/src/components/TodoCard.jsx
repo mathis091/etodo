@@ -62,7 +62,7 @@ function TodoCard({ todo, onEdit, onDelete }) {
                     {due.toLocaleDateString('fr-FR')}
                 </div>
 
-                <div className="h-2 bg-gray-200 rounded-full">
+                <div className="h-2 bg-gray-300 rounded-full">
                     <div
                         className={`h-full ${getProgressColor(progress)} rounded-full`}
                         style={{ width: `${progress}%`}}

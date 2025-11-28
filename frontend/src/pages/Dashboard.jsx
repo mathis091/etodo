@@ -52,7 +52,7 @@ function Dashboard() {
     }
 
     return (        
-        <div className="dark-item4 min-h-screen p-6">
+        <div className="dark-item4 min-h-screen p-6 bg-gray-400">
             <h1 className="text-3xl font-bold mb-4 text-center md:text-left lg:text-left">Todo List</h1>
 
             <div className='flex flex-col lg:flex-row md:flex-row gap-6 overflow-x-auto scrollbar-hide pb-2'>

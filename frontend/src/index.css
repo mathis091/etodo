@@ -45,7 +45,7 @@ body.dark .dark-item {
 }
 
 .dark-item2 {
-  @apply bg-gray-100 text-blue-700;
+  @apply bg-[#EBEBEB] text-blue-700;
 }
 
 body.dark .dark-item2 {
@@ -61,7 +61,7 @@ body.dark .dark-item3 {
 }
 
 .dark-item4 {
-  @apply bg-gray-100 text-gray-900;
+  @apply bg-gray-200 text-gray-900;
 }
 
 body.dark .dark-item4 {

@@ -6,7 +6,7 @@ CREATE TABLE user (
     email VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
     name VARCHAR(50) NOT NULL,
-    firstname VARCHAR(50),
+    firstname VARCHAR(50) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
